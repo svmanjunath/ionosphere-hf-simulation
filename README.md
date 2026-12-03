@@ -14,7 +14,7 @@ Code accompanying the manuscript "An Idealised Chapman-Layer Simulation of F2-La
 ## Contents
 | Folder | Content |
 |---|---|
-| `matlab/` | `ionosphere_hf_simulation_revised.m`: the model and figures 1-5. **Not yet run in MATLAB.** The manuscript figures were produced with the numerically equivalent Python version. |
+| `matlab/` | `ionosphere_hf_simulation_revised.m`: the model and figures 1-5. Run in MATLAB; its summary values match the Python version (foF2 12 LT 5.66 / 9.80 / 7.27 MHz, MUF depressions 22.7% and 30.0%). The manuscript figures were produced with the Python version. |
 | `python/` | `model.py` (model and figures), `prep.py` (parses GIRO/DIDBase files), `val.py` (monthly validation), `summ.py` (summary and Figure 6) |
 | `data/` | monthly observed F10.7 (NOAA SWPC), daily maximum Kp (GFZ), monthly validation results (quiet days, Kp <= 3) |
 | `figures/` | manuscript figures |
@@ -27,7 +27,7 @@ Code accompanying the manuscript "An Idealised Chapman-Layer Simulation of F2-La
 ## Running
 Python 3 with numpy, pandas and matplotlib.
 1. Put the GIRO export files (`*data_for_validation.txt`) where `prep.py` expects them (edit the path at the top of the script), then run `python prep.py`.
-2. `python val.py 50 -3 ` runs the validation (confidence score >= 50, quiet days defined by Kp <= 3).
+2. `python val.py 50 -3` runs the validation (confidence score >= 50, quiet days defined by Kp <= 3).
 3. `python summ.py` writes the summary and Figure 6.
 
 MATLAB: run `matlab/ionosphere_hf_simulation_revised.m`. Place `validation_foF2.csv` next to it to enable the optional validation block.
